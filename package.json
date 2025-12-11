@@ -21,7 +21,7 @@
   "packageManager": "pnpm@10.8.0",
   "repository": {
     "type": "git",
-    "url": "git://github.com/SamuelDBines/env-lite"
+    "url": "git://github.com/SamuelDBines/env-lite.git"
   },
   "engines": {
     "node": ">=12",
