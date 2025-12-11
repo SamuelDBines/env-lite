@@ -1,0 +1,13 @@
+{
+  "watch": [
+    "src"
+  ],
+  "ext": "ts",
+  "ignore": [
+    "**/**/dist/**",
+    "node_modules",
+    "**/*.test.ts",
+    "dist"
+  ],
+  "exec": "pnpm start"
+}

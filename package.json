@@ -1,0 +1,40 @@
+{
+  "name": "env-lite",
+  "version": "0.1.0",
+  "description": "",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "test": "vitest",
+    "build": "npm run build:js",
+    "build:js": "tsc -p tsconfig.types.json",
+    "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
+    "prestart": "pnpm build",
+    "dev": "nodemon",
+    "start": "node dist/index.js"
+  },
+  "keywords": [],
+  "author": "Samuel Bines (samuelbines@gmail.com)",
+  "license": "ISC",
+  "packageManager": "pnpm@10.8.0",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/SamuelDBines/env-lite"
+  },
+  "engines": {
+    "node": ">=12",
+    "pnpm": ">=5"
+  },
+  "browser": {
+    "fs": false
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "esbuild": "^0.27.1",
+    "nodemon": "^3.1.11",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  }
+}
