@@ -1,6 +1,6 @@
 {
   "name": "env-lite",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "",
   "type": "module",
   "main": "dist/index.cjs",
@@ -8,7 +8,7 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "test": "vitest",
-    "build": "npm run build:js",
+    "build": "node esbuild.config.mjs && tsc -p tsconfig.types.json",
     "build:js": "tsc -p tsconfig.types.json",
     "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
     "prestart": "pnpm build",
