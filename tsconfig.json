@@ -1,29 +1,43 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
     "lib": [
-      "ES2022"
+      "ES2024",
     ],
+    "target": "ES2024",
+    "module": "commonjs",
+    "sourceMap": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleDetection": "force",
+    "allowJs": true,
+    "esModuleInterop": true,
+    "noEmit": false,
+    "strict": true,
+    "skipLibCheck": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noPropertyAccessFromIndexSignature": false,
     "rootDir": "src",
+    "outDir": "dist",
     "declaration": true,
     "declarationMap": true,
-    "sourceMap": true,
-    "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "esModuleInterop": true,
     "moduleResolution": "node",
-    "noEmit": true,
     "baseUrl": "./src",
-    "outDir": "dist",
     "types": [
       "node",
       "vitest/globals"
     ]
   },
+  "types": [
+    "@types/node",
+  ],
   "include": [
-    "src"
+    "src/**/*.ts",
+  ],
+  "exclude": [
+    "node_modules/",
+    "tests/**"
   ]
 }
