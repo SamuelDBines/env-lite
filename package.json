@@ -1,10 +1,6 @@
 {
   "name": "env-lite",
-<<<<<<< HEAD
   "version": "0.1.2",
-=======
-  "version": "0.1.1",
->>>>>>> 9eb83ee (updated the version)
   "description": "",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
