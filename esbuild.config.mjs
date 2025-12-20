@@ -1,5 +1,5 @@
 // esbuild.config.mts
-import { build } from 'esbuild';
+import esbuild from 'esbuild';
 
 const shared = {
 	entryPoints: ['src/index.ts'],
@@ -11,15 +11,22 @@ const shared = {
 	external: [],
 };
 
-await Promise.all([
-	build({
+esbuild
+	.build({
 		...shared,
 		format: 'cjs',
 		outfile: 'dist/index.cjs',
-	}),
-	build({
-		...shared,
-		format: 'esm',
-		outfile: 'dist/index.mjs',
-	}),
-]);
+	})
+	.catch((err) => console.error(err));
+// await Promise.all([
+// 	build({
+// 		...shared,
+// 		format: 'cjs',
+// 		outfile: 'dist/index.cjs',
+// 	}),
+// 	build({
+// 		...shared,
+// 		format: 'esm',
+// 		outfile: 'dist/index.mjs',
+// 	}),
+// ]);

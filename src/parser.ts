@@ -28,3 +28,46 @@ export function parseEnv(input: string): EnvObject {
 
 	return result;
 }
+
+const getEnvVar = (key: string, defaultValue?: string): string => {
+	const value = process.env[key];
+	if (value !== undefined) {
+		return value;
+	}
+	if (defaultValue !== undefined) {
+		return defaultValue;
+	}
+	throw new Error(
+		`Environment variable ${key} is not set and no default value provided.`
+	);
+};
+
+export const getStr = (key: string, defaultValue?: string): string =>
+	getEnvVar(key, defaultValue);
+
+export const getNum = (key: string, defaultValue?: number): number => {
+	const value = getEnvVar(
+		key,
+		defaultValue !== undefined ? defaultValue.toString() : undefined
+	);
+	const num = Number(value);
+	if (isNaN(num)) {
+		throw new Error(`Environment variable ${key} is not a valid number.`);
+	}
+	return num;
+};
+
+export const getBool = (key: string, defaultValue?: boolean): boolean => {
+	const value = getEnvVar(
+		key,
+		defaultValue !== undefined ? defaultValue.toString() : undefined
+	);
+	return value.toLowerCase() === 'true';
+};
+
+// export const getJSON = (key: string, defaultValue: object): object => {
+// 	const value = getEnvVar(
+// 		key,
+// 		defaultValue !== undefined ? defaultValue.toString() : undefined
+// 	);
+// };

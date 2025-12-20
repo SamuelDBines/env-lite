@@ -7,6 +7,7 @@ export interface LoadEnvOptions {
 	path?: string;
 	encoding?: BufferEncoding;
 	override?: boolean;
+	regexMatch?: boolean;
 }
 
 export interface ConfigResult {
@@ -14,7 +15,7 @@ export interface ConfigResult {
 	error?: Error;
 }
 
-export { parseEnv } from './parser';
+export { parseEnv, getStr, getBool, getNum } from './parser';
 
 export function config(options: LoadEnvOptions = {}): ConfigResult {
 	const filePath = options.path ?? path.resolve(process.cwd(), '.env');

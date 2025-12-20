@@ -1,15 +1,22 @@
 {
   "name": "env-lite",
+<<<<<<< HEAD
   "version": "0.1.2",
+=======
+  "version": "0.1.1",
+>>>>>>> 9eb83ee (updated the version)
   "description": "",
-  "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "scripts": {
     "test": "vitest",
-    "build": "node esbuild.config.mjs && tsc -p tsconfig.types.json",
-    "build:js": "tsc -p tsconfig.types.json",
+    "build:ess": "node esbuild.config.mjs && tsc -p tsconfig.types.json",
+    "build:essjs": "tsc -p tsconfig.types.json",
+    "build": "pnpm build:js",
+    "build:es-in": "esbuild src/index.ts --bundle --platform=node --target=node10.4",
+    "build:es": "node esbuild.config.mjs",
+    "build:js": "tsc",
     "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
     "prestart": "pnpm build",
     "dev": "nodemon",
@@ -23,6 +30,11 @@
     "type": "git",
     "url": "git://github.com/SamuelDBines/env-lite.git"
   },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md"
+  ],
   "engines": {
     "node": ">=12",
     "pnpm": ">=5"
